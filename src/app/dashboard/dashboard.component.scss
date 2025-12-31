@@ -1,0 +1,831 @@
+:host {
+  display: flex; /* Changed to flex to allow header and grid to stack vertically */
+  flex-direction: column; /* Stack header and grid vertically */
+  flex-grow: 1; /* Replaces height: 100% to correctly fill parent flex container */
+  min-height: 0; /* Essential for nested flex layouts */
+  padding: 20px;
+  background-color: #ffffff; /* Changed to white to match image */
+  box-sizing: border-box;
+  overflow: hidden; /* Ensures padding doesn\'t cause overflow against parent */
+  /* gap: 20px; */ /* Removed: This gap is for direct children of :host. .studio-container handles its internal gap. */
+}
+
+.studio-container {
+  width: 100%;
+  display: flex; /* Use flex for internal layout */
+  flex-direction: column; /* Stack header and grid */
+  gap: 20px; /* Gap between header and grid */
+  flex-grow: 1; /* Allow studio-container to fill the :host element */
+  min-height: 0; /* Crucial for nested flex containers with flex-grow children */
+  overflow: hidden; /* Ensures gap doesn\'t cause overflow within :host\'s padded area */
+  /* height: 100%; */ /* Remove fixed height here, let :host control it */
+}
+
+.studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px; /* Add some space below the header before cards */
+  border-bottom: 1px solid #e0e0e0; /* Subtle border below header */
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Spacing between elements in left/right sections */
+}
+
+/* Common button style - will be overridden by more specific styles below */
+.filter-button, /* .current-user-button, */ .toggle-button, .build-button {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d0d0; 
+  background-color: #f5f5f5; 
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  font-family: inherit; /* Ensure global font family is used */
+  letter-spacing: inherit; /* Ensure global letter spacing is used */
+}
+
+/* Specific style for Filter button */
+.filter-button {
+  background-color: #1976d2; /* Dark blue background */
+  border-color: #1976d2;     /* Dark blue border */
+  color: #e3f2fd;          /* Light blue text */
+}
+
+.filter-button .material-symbols-outlined {
+  margin-right: 6px;
+  font-size: 20px;
+  color: #e3f2fd; /* Light blue icon */
+}
+
+.filter-button:hover, /* .current-user-button:hover, */ .toggle-button:hover, .build-button:hover {
+  background-color: #e0e0e0; /* Default hover for other buttons */
+}
+
+/* Specific hover for Filter button */
+.filter-button:hover {
+  background-color: #1565c0; /* Slightly darker blue background on hover */
+  border-color: #1565c0;     /* Slightly darker blue border on hover */
+  color: #e3f2fd;          /* Keep text light blue on hover */
+}
+
+/* Search Input */
+.search-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding-left: 10px;
+  background-color: #ffffff;
+}
+
+.search-container .search-icon {
+  color: #757575;
+  font-size: 22px;
+}
+
+.search-container input[type="text"] {
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 0 6px 6px 0; /* Match container rounding on right */
+  width: 250px; /* Adjust as needed */
+  font-family: inherit; /* Ensure global font family is used */
+  letter-spacing: inherit; /* Ensure global letter spacing is used */
+}
+
+.search-container:has(input[type="text"]:focus) {
+    border-color: #1976d2; /* Blue border on focus */
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2); /* Blue shadow on focus */
+}
+
+/* Filter Dropdown */
+.filter-container {
+  position: relative; /* For dropdown positioning */
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: calc(100% + 5px); /* Position below the filter button with a small gap */
+  left: 0;
+  background-color: white;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10; /* Ensure it\'s above other content */
+  padding: 5px 0; /* Add some padding inside the dropdown */
+  min-width: 150px; /* Set a minimum width */
+}
+
+.filter-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-dropdown li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filter-dropdown li:hover {
+  background-color: #f5f5f5; /* Light grey hover effect */
+}
+
+.filter-dropdown li.active {
+  background-color: #e3f2fd; /* Light blue for active sort option */
+  color: #1976d2;          /* Primary blue for active text */
+  font-weight: 500;
+}
+
+
+/* View Toggle Buttons */
+.view-toggle-buttons {
+  display: flex;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  overflow: hidden; /* To clip button borders inside */
+}
+
+.toggle-button {
+  padding: 8px;
+  border: none; /* Remove individual borders */
+  border-radius: 0; /* Remove individual rounding */
+  background-color: #ffffff;
+  color: #5f6368;
+}
+
+.toggle-button:not(:last-child) {
+  border-right: 1px solid #d0d0d0; /* Separator between toggle buttons */
+}
+
+.toggle-button.active {
+  background-color: #e3f2fd; /* Light blue for active toggle */
+  color: #1976d2;          /* Primary blue for active icon */
+}
+
+.toggle-button .material-symbols-outlined {
+  font-size: 22px;
+}
+
+/* Separator */
+.separator {
+  width: 1px;
+  height: 24px; /* Adjust height to align with buttons */
+  background-color: #d0d0d0;
+}
+
+/* Build Button */
+.build-button {
+  background-color: #1976d2; /* Primary blue background */
+  color: #ffffff;          /* White text */
+  border-color: #1976d2;     /* Primary blue border */
+}
+
+.build-button:hover {
+  background-color: #1565c0; /* Darker blue on hover */
+  border-color: #1565c0;     /* Darker blue border on hover */
+  color: #ffffff;          /* Keep text white on hover */
+}
+
+.build-button .material-symbols-outlined {
+  margin-right: 6px; /* This was already here, ensure icon is also white if not inheriting */
+  font-size: 20px; /* Adjusted to match filter button icon for consistency */
+  color: #ffffff; /* Explicitly set icon color to white */
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); 
+  gap: 20px;
+  padding-top: 5px;
+  padding-right: 10px;
+  /* flex-grow: 1; */ /* Removed to prevent taking all available space */
+  overflow-y: auto; /* Add scroll if cards overflow max-height */
+  padding-bottom: 20px; /* Add gap below the last row of cards */
+  align-items: start; /* Align items to the start of their cell */
+  align-content: start; /* Pack grid rows to the start of the container */
+  grid-auto-rows: min-content; /* Make rows only as tall as their content */
+  max-height: calc(100vh - 180px); /* Adjust based on header height and padding. Prevents page scroll. */
+
+
+  /* Custom scrollbar styles */
+  &::-webkit-scrollbar {
+    width: 8px; /* Width of the entire scrollbar */
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Color of the tracking area */
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1; /* Color of the scroll thumb */
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1; /* Color of the scroll thumb on hover */
+  }
+}
+
+/* List view specific styles */
+.cards-grid.list-view {
+  grid-template-columns: 1fr; /* Single column for list view */
+  max-height: calc(100vh - 180px); /* Consistent max height */
+}
+
+.cards-grid.list-view .card-item {
+  flex-direction: row; /* Arrange items horizontally in list view */
+  align-items: center; /* Align items vertically */
+  max-width: none; /* Allow list items to span full width */
+  padding: 15px; /* Adjust padding for list view */
+}
+
+.card-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-right: 20px;
+}
+
+.cards-grid.list-view .card-header {
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.cards-grid.list-view .card-icon-container {
+  margin-right: 12px; /* Adjust margin for list view */
+  padding: 10px; /* Slightly smaller padding */
+  width: 48px;   /* Smaller icon container */
+  height: 48px;  /* Smaller icon container */
+}
+
+.cards-grid.list-view .card-icon {
+  font-size: 24px; /* Smaller icon */
+}
+
+.cards-grid.list-view .card-title-section {
+  /* Styles for title section in list view - already flex-grow 1 */
+}
+
+.cards-grid.list-view .card-tags {
+  display: flex;
+  flex-wrap: wrap; /* Allow tags to wrap */
+  gap: 8px;
+  margin-right: auto; /* Push footer items to the right */
+  /* margin-bottom: 0; */ /* Remove bottom margin if any from grid view */
+}
+
+.cards-grid.list-view .card-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Spacing between footer items */
+  margin-left: 16px; /* Space from tags */
+}
+
+.cards-grid.list-view .card-date,
+.cards-grid.list-view .card-author {
+  font-size: 13px; /* Slightly smaller font for list view footer */
+}
+
+.cards-grid.list-view .lock-icon,
+.cards-grid.list-view .more-icon {
+  font-size: 20px; /* Adjust icon size if needed */
+}
+
+.card-item {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribute space for footer */
+  min-height: 180px; /* Give cards a minimum height */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.card-item.highlighted {
+  border-left: 4px solid #1976d2; /* Blue left border for highlighted card */
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.15); /* Subtle blue shadow */
+}
+
+
+.card-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.card-icon-container {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px; /* Set a fixed width */
+  height: 80px; /* Set a fixed height */
+  margin-right: 20px; /* Space between icon and title */
+}
+
+.card-icon {
+  font-size: 32px; /* Adjust icon size as needed */
+  color: #1976d2; /* Example color */
+}
+
+.card-title-section {
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #263343; /* Using the same color as subheader text */
+  margin-bottom: 4px; /* Space between title and subtitle */
+  line-height: 1.3; /* Ensure title doesn\'t take too much vertical space */
+
+  /* For limiting title to 2 lines with ellipsis */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word; /* Allow breaking long words to prevent overflow before ellipsis */
+  max-height: calc(1.3em * 2); /* line-height * number of lines */
+
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: #5f6368; /* Using color from toggle button text */
+  line-height: 1.4; /* Adjust line height for subtitle */
+
+  /* For limiting subtitle to 1 line with ellipsis */
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word; /* Allow breaking long words */
+  max-height: 1.4em; /* line-height * number of lines */
+}
+
+.card-tags {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap; /* Allow tags to wrap to the next line */
+  gap: 6px; /* Space between tags */
+}
+
+.tag {
+  background-color: #e3f2fd; /* Light blue background from active toggle */
+  color: #1976d2;          /* Primary blue text from active toggle */
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap; /* Prevent individual tags from breaking into multiple lines */
+}
+
+/* Example of different tag colors based on content - you might need more specific logic */
+.tag.development { /* Assuming a class or attribute can be used */
+  background-color: #e8f5e9; /* Light green */
+  color: #388e3c;           /* Dark green */
+}
+
+.tag.ai-assisted {
+  background-color: #ede7f6; /* Light purple */
+  color: #5e35b1;           /* Dark purple */
+}
+
+.tag.approved {
+  background-color: #e0f2f1; /* Light teal */
+  color: #00796b;           /* Dark teal */
+}
+
+.tag.automation {
+  background-color: #fff3e0; /* Light orange */
+  color: #f57c00;           /* Dark orange */
+}
+
+.tag.pending-review {
+  background-color: #fffde7; /* Light yellow */
+  color: #fbc02d;           /* Dark yellow */
+}
+
+.tag.genai {
+  background-color: #fce4ec; /* Light pink */
+  color: #d81b60;           /* Dark pink */
+}
+
+.tag.creation-in-progress {
+    background-color: #e1f5fe; /* Lighter blue */
+    color: #0277bd;            /* Darker blue */
+}
+
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Distribute items in the footer */
+  font-size: 12px;
+  color: #757575; /* Grey color for footer text */
+  margin-top: auto; /* Push footer to the bottom of the card */
+  padding-top: 12px; /* Add some space above the footer if card content is short */
+  border-top: 1px solid #f0f0f0; /* Subtle separator line above footer */
+}
+
+.card-date {
+  /* Style for date if needed */
+}
+
+.card-author {
+  display: flex;
+  align-items: center;
+  margin-left: auto; /* Push author and icons to the right, date stays left */
+  margin-right: 8px; /* Space before lock icon */
+}
+
+.author-dot {
+  font-size: 8px; /* Smaller dot */
+  color: #1976d2; /* Blue dot */
+  margin-right: 4px;
+  vertical-align: middle; /* Align dot with text */
+}
+
+.lock-icon {
+  font-size: 18px;
+  color: #757575; /* Grey color for lock icon */
+  margin-right: 4px; /* Space before more icon */
+  /* visibility: hidden; */ /* Default to hidden, show with [style.visibility] */
+}
+
+.more-icon {
+  font-size: 20px;
+  color: #757575; /* Grey color for more icon */
+  cursor: pointer;
+}
+
+.more-icon:hover {
+  color: #333; /* Darken on hover */
+}
+
+/* Styling for when no cards are found */
+.no-cards-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  color: #757575;
+  font-size: 16px;
+  flex-grow: 1; /* Take up available space in the grid area */
+  height: 100%; /* Ensure it fills the container if grid is empty */
+}
+
+.no-cards-icon {
+  font-size: 64px;
+  color: #d0d0d0;
+  margin-bottom: 16px;
+}
+
+/* Back button for chat view */
+.back-button {
+  position: absolute;
+  top: 0px; /* Position at the top of the msger container */
+  left: 0px; /* Position at the left of the msger container */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 100; /* Ensure it's above other chat elements if necessary */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-button .material-symbols-outlined {
+  font-size: 22px; /* Reduced size */
+  color: #333; /* Adjust color as needed */
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24;
+}
+
+.back-button:hover .material-symbols-outlined {
+  color: #000; /* Darken on hover, for example */
+}
+
+/* Fallback for Material Symbols Outlined - ideally linked in index.html */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px; /* Default size */
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Styles for message actions (Like, Refresh, Copy) */
+.msg-bubble {
+  position: relative; 
+  overflow: visible; 
+  /* box-shadow: 0 1px 2px rgba(0,0,0,0.1); */ 
+  padding: 5px; /* Added padding to control bubble size */
+
+  .msg-text {
+    font-size: 0.9em; 
+    line-height: 1.4; 
+    // You can also use a px value, e.g., font-size: 13px;
+  }
+
+  ::ng-deep p {
+    margin-top: 2.5px;
+    margin-bottom: 2.5px;
+    margin-left: 2px;
+    margin-right: 2px;
+  }
+}
+
+.message-actions {
+  display: flex; /* Hidden by default */
+  position: absolute;
+  bottom: -25px; /* Positioned outside and under the bubble */
+  left: 10px; /* Aligns with text start (adjust if bubble has different internal padding) */
+  gap: 10px; /* Spacing between icons */
+  /* background-color: var(--msger-bg, #fff); */ /* Removed to make icons float */
+  padding: 2px 0px; /* Adjusted padding, no horizontal padding needed if background is removed */
+  border-radius: 4px; 
+}
+
+/* .msg-bubble:hover .message-actions {
+  display: flex; /* Show on hover of the message bubble * /
+} */
+
+.message-actions .material-symbols-outlined {
+  font-size: 18px; /* Adjust icon size as needed */
+  color: #757575; /* Default icon color */
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.message-actions .material-symbols-outlined:hover {
+  color: #333; /* Darker icon color on hover */
+}
+
+/* Below are the chat-specific styles from the original dashboard.component.scss */
+
+.msger {
+  display: flex;
+  flex-flow: column wrap; /* This was column wrap, should be column nowrap or just column */
+  justify-content: space-between;
+  width: 100%;
+  /* height: 100%; */ /* Remove fixed height, let flexbox handle it */
+  flex-grow: 1; /* Allow msger to take available space */
+  min-height: 0; /* Important for flex children that need to shrink */
+  /* border: var(--border); */ /* Removed */
+  border-radius: 5px;
+  background: var(--msger-bg, #fff); /* Added fallback for --msger-bg */
+  /* box-shadow: 0 15px 15px -5px rgba(0, 0, 0, 0.2); */ /* Removed */
+  margin-bottom: 10px; /* Space for the fixed input area */
+  position: relative; /* Added for positioning the back button */
+}
+
+.msger-chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 1.5cm 10px 40px; /* Increased left padding to 40px */
+  background-color: #ffffff; /* Default background */
+}
+
+.msger-chat::-webkit-scrollbar {
+  width: 6px;
+}
+.msger-chat::-webkit-scrollbar-track {
+  background: #ddd;
+}
+.msger-chat::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+}
+
+.msger-inputarea {
+  display: flex;
+  padding: 10px calc(1.5cm + 40px) 10px 50px; /* Further increased left/right padding */
+  position: relative; 
+  align-items: center; 
+  gap: 10px; /* Space between dropdown and input */
+}
+
+.data-source-dropdown-container {
+  position: relative;
+  flex-shrink: 0; /* Prevent dropdown from shrinking */
+}
+
+.data-source-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  height: 50px; /* Match input height */
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  font-family: "Lato", sans-serif;
+  font-size: 0.9em;
+  color: #333;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  min-width: 150px;
+  gap: 8px;
+}
+
+.data-source-button:hover:not(:disabled) {
+  border-color: #0d51a0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15), 0 0 0 2px rgba(13, 81, 160, 0.1);
+}
+
+.data-source-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.data-source-button .material-symbols-outlined {
+  font-size: 20px;
+  color: #666;
+}
+
+.data-source-dropdown {
+  position: absolute;
+  bottom: calc(100% + 5px); /* Position above the button with a small gap */
+  left: 0;
+  background-color: white;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100; /* Ensure it's above other content */
+  padding: 5px 0;
+  min-width: 150px; /* Match button width */
+}
+
+.data-source-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.data-source-dropdown li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: "Lato", sans-serif;
+}
+
+.data-source-dropdown li:hover {
+  background-color: #f5f5f5; /* Light grey hover effect */
+}
+
+.data-source-dropdown li.active {
+  background-color: #e3f2fd; /* Light blue for active option */
+  color: #1976d2;          /* Primary blue for active text */
+  font-weight: 500;
+}
+
+.msger-input {
+  flex-grow: 1;
+  padding: 10px 60px 10px 15px; /* Drastically reduced bottom padding, adjusted top/bottom to be same */
+  height: 50px; /* Reduced height */
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 25px; 
+  font-size: 1em;
+  line-height: 1.2; 
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15); 
+  font-family: "Lato", sans-serif; 
+  margin-right: 0; 
+}
+
+.msger-input::placeholder {
+  text-align: left;
+  color: #999;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.msger-input:focus {
+  border-color: #0d51a0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15), 0 0 0 2px rgba(13, 81, 160, 0.2);
+}
+
+.msger-send-btn {
+  background-color: #000000;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;   
+  height: 40px;  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+  right: calc( (1.5cm + 40px) + 5px ); /* Adjusted to new msger-inputarea right padding */
+  bottom: 15px; 
+  z-index: 1;
+  margin-left: 0; 
+}
+
+.msger-send-btn .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.msger-send-btn:hover {
+  background-color: #2a2a2a;
+}
+
+/* Typing cursor animation */
+.typing-cursor {
+  animation: blink 1s step-end infinite;
+  font-weight: bold; /* Make it a bit more visible */
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Add loading animation styles */
+.msger-chat .msg-text .loading {
+  height: 20px; /* Adjusted to fit within chat bubble */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0; /* Optional spacing */
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin: 0 5px;
+  background-color: #333333;
+  animation: loading 1.5s infinite ease-in-out;
+}
+
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes loading {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}

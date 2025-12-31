@@ -1,0 +1,123 @@
+<ng-container *ngIf="!showChatView">
+  <div class="studio-container">
+    <div class="studio-header">
+      <div class="header-left">
+        <div class="filter-container">
+          <button class="filter-button" (click)="toggleFilterDropdown()">
+            <span class="material-symbols-outlined">filter_alt</span>
+            Filter
+          </button>
+          <div class="filter-dropdown" *ngIf="showFilterDropdown">
+            <ul>
+              <li (click)="applySort('asc')" [class.active]="sortOrder === 'asc'">
+                Show New First
+              </li>
+              <li (click)="applySort('desc')" [class.active]="sortOrder === 'desc'">
+                Show Old First
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="search-container">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="onSearch()">
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="view-toggle-buttons">
+          <button class="toggle-button" [class.active]="currentView === 'grid'" (click)="setView('grid')">
+            <span class="material-symbols-outlined">grid_view</span>
+          </button>
+          <button class="toggle-button" [class.active]="currentView === 'list'" (click)="setView('list')">
+            <span class="material-symbols-outlined">view_list</span>
+          </button>
+        </div>
+        <div class="separator"></div>
+        <button class="build-button">
+          <span class="material-symbols-outlined">add</span>
+          New
+        </button>
+      </div>
+    </div>
+
+    <div class="cards-grid" [class.list-view]="currentView === 'list'">
+      <div class="card-item" *ngFor="let card of filteredCards" (click)="openChatView(card)">
+        <div class="card-header">
+          <div class="card-icon-container">
+            <img [src]="card.imageUrl" alt="Card Image" class="card-image">
+          </div>
+          <div class="card-title-section">
+            <h3 class="card-title">{{ card.title }}</h3>
+            <p class="card-subtitle">{{ card.subtitle }}</p>
+          </div>
+        </div>
+        <div class="card-tags">
+          <span class="tag" *ngFor="let tag of card.tags">{{ tag }}</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ card.date }}</span>
+          <span class="card-author">
+            <span class="material-symbols-outlined author-dot">lens</span> {{ card.author }}
+          </span>
+          <span class="material-symbols-outlined lock-icon" [style.visibility]="card.isLocked ? 'visible' : 'hidden'">lock</span>
+          <span class="material-symbols-outlined more-icon">more_vert</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="showChatView">
+  <section class="msger">
+    <button class="back-button" (click)="goBackToGridView()">
+      <span class="material-symbols-outlined">
+        arrow_back_ios_new
+      </span>
+    </button>
+    <main class="msger-chat" #msgerChat>
+      <div *ngFor="let msg of messages" class="msg" [ngClass]="{'left-msg': msg.side === 'left', 'right-msg': msg.side === 'right'}">
+        <div class="msg-img" [style.background-image]="'url(' + msg.img + ')'"></div>
+        <div class="msg-bubble">
+          <markdown class="msg-text" [data]="msg.text" *ngIf="!msg.isLoading"></markdown>
+          <div class="msg-text" *ngIf="msg.isLoading">
+            <div class="loading">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+          <div class="message-actions" *ngIf="msg.side === 'left' && !msg.isLoading && msg.actions">
+            <span class="material-symbols-outlined" title="Like" (click)="handleLike(msg)" [class.filled]="msg.actions.liked">thumb_up</span>
+            <span class="material-symbols-outlined" title="Dislike" (click)="handleDislike(msg)" [class.filled]="msg.actions.disliked">thumb_down</span>
+            <span class="material-symbols-outlined" title="Refresh" (click)="handleRefresh(msg)">refresh</span>
+            <span class="material-symbols-outlined" title="Copy" (click)="handleCopy(msg)">content_copy</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <form class="msger-inputarea" (ngSubmit)="handleSendOrStop()" #msgerForm>
+        <div class="data-source-dropdown-container">
+          <button type="button" class="data-source-button" (click)="toggleDataSourceDropdown()" [disabled]="isBotTyping">
+            <span>{{ selectedDataSource || 'Get Data from' }}</span>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+          </button>
+          <div class="data-source-dropdown" *ngIf="showDataSourceDropdown">
+            <ul>
+              <li (click)="selectDataSource('From Manual')" [class.active]="selectedDataSource === 'From Manual'">
+                From Manual
+              </li>
+              <li (click)="selectDataSource('From Server')" [class.active]="selectedDataSource === 'From Server'">
+                From Server
+              </li>
+            </ul>
+          </div>
+        </div>
+        <input type="text" class="msger-input" placeholder="Enter your message..." #msgerInput [disabled]="isBotTyping">
+        <button type="submit" class="msger-send-btn">
+          <span *ngIf="!isBotTyping" class="material-symbols-outlined">send</span>
+          <span *ngIf="isBotTyping" class="material-symbols-outlined">pause</span>
+        </button>
+    </form>
+  </section>
+</ng-container>

@@ -1,0 +1,87 @@
+<div class="studio-container">
+  <div class="studio-header">
+    <div class="header-left">
+      <div class="filter-container">
+        <button class="filter-button" (click)="toggleFilterDropdown()" [disabled]="isLoading">
+          <span class="material-symbols-outlined">filter_alt</span>
+          Filter
+        </button>
+        <div class="filter-dropdown" *ngIf="showFilterDropdown">
+          <ul>
+            <li (click)="applySort(SortOrder.TitleAZ)" [class.active]="currentSortOrder === SortOrder.TitleAZ">
+              Sort by Name (A-Z)
+            </li>
+            <li (click)="applySort(SortOrder.TitleZA)" [class.active]="currentSortOrder === SortOrder.TitleZA">
+              Sort by Name (Z-A)
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="search-container">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" placeholder="Search by name..." [(ngModel)]="searchTerm" (input)="onSearch()" [disabled]="isLoading">
+      </div>
+    </div>
+    <div class="header-right">
+      <!-- View toggle buttons removed -->
+      <!-- <div class="view-toggle-buttons">
+        <button class="toggle-button" [class.active]="currentView === 'grid'" (click)="setView('grid')">
+          <span class="material-symbols-outlined">grid_view</span>
+        </button>
+        <button class="toggle-button" [class.active]="currentView === 'list'" (click)="setView('list')">
+          <span class="material-symbols-outlined">view_list</span>
+        </button>
+      </div>
+      <div class="separator"></div> --> <!-- Separator also removed as it was between toggle and build button -->
+      <!-- Build button removed -->
+      <!-- <button class="build-button">
+        <span class="material-symbols-outlined">add</span>
+        Build
+      </button> -->
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-indicator">
+    Loading submissions...
+    <!-- Consider adding a spinner icon here -->
+  </div>
+
+  <div *ngIf="errorFetchingData && !isLoading" class="error-message">
+    {{ errorFetchingData }}
+    <button (click)="fetchData()">Try Again</button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorFetchingData && filteredCards.length === 0 && !!searchTerm" class="no-results-message">
+    No submissions found matching "{{ searchTerm }}".
+  </div>
+
+  <div *ngIf="!isLoading && !errorFetchingData && agentCards.length === 0 && !searchTerm" class="no-results-message">
+    No submissions available at the moment.
+  </div>
+
+  <div class="cards-grid" [class.list-view]="currentView === ViewMode.List" *ngIf="!isLoading && !errorFetchingData && agentCards.length > 0">
+    <div class="card-item" *ngFor="let card of filteredCards" [class.highlighted]="card.isHighlighted">
+      <div class="card-header">
+        <div class="card-icon-container">
+          <span class="material-symbols-outlined card-icon">{{ card.icon }}</span>
+        </div>
+        <div class="card-title-section">
+          <h3 class="card-title">{{ card.title }}</h3>
+          <!-- <p class="card-subtitle">{{ card.subtitle }}</p> -->
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag" *ngFor="let tag of card.tags">{{ tag }}</span>
+      </div>
+      <div class="card-footer">
+        <!-- <span class="card-date">{{ card.date }}</span> -->
+        <span class="card-file-size">
+          {{ card.formattedFileSize }}
+        </span>
+        <!-- <span class="material-symbols-outlined lock-icon" [style.visibility]="card.isLocked ? 'visible' : 'hidden'">lock</span> -->
+        <span class="material-symbols-outlined delete-icon" (click)="onDeleteCard(card)">delete</span>
+        <span class="material-symbols-outlined more-icon">more_vert</span>
+      </div>
+    </div>
+  </div>
+</div>

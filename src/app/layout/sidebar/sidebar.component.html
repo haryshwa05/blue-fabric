@@ -1,0 +1,14 @@
+<div class="sidebar-container" [class.expanded]="isExpanded">
+  <ul class="nav-list">
+    <li *ngFor="let link of sidebarLinks" 
+        [class.active]="link.isActive" 
+        (click)="selectLink(link)">
+      <a [routerLink]="link.path || null" [class.disabled]="!link.path">
+        <span *ngIf="link.iconName" class="material-symbols-outlined link-icon">{{ link.iconName }}</span>
+        <span class="link-text" *ngIf="isExpanded">{{ link.text }}</span>
+        <!-- When collapsed, only icon is shown (handled by CSS or *ngIf if iconName is guaranteed) -->
+        <!-- The .link-text-collapsed is removed as the icon itself will be shown -->
+      </a>
+    </li>
+  </ul>
+</div>

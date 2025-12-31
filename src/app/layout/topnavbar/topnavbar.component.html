@@ -1,0 +1,28 @@
+<div class="nav">
+  <div class="nav-left-section">
+    <div (click)="toggleSidebar()" id="nav-icon1" [class.open]="isSidebarExpanded">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <img src="assets/logo.png" alt="Company Logo" class="company-logo">
+    <div class="logo-separator"></div>
+    <img src="assets/bank-png-logo.png" alt="Bank Logo" class="subheader-logo" style="height: 30px;">
+  </div>
+
+  <div class="nav-right-section">
+    <!-- <span class="material-symbols-outlined support-icon">support_agent</span> -->
+    <img src="assets/agent_force_logo.png" alt="Support" class="support-icon image-icon">
+    <img src="assets/trailhead-logo.png" alt="Trailhead" class="trailhead-icon image-icon">
+    <span class="material-symbols-outlined bell-icon">notifications</span>
+    <div class="profile-separator"></div>
+
+    <div class="profile-menu-container" (click)="toggleDropdown()" #profileMenuContainer>
+      <img src="assets/profile.jfif" alt="Profile" class="profile-icon">
+      <span class="material-symbols-outlined profile-dropdown-arrow">arrow_drop_down</span>
+      <div class="profile-dropdown-menu" *ngIf="isDropdownOpen">
+        <a (click)="logout()" class="dropdown-item">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>

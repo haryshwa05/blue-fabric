@@ -1,0 +1,459 @@
+:host {
+  display: flex; /* Changed to flex to allow header and grid to stack vertically */
+  flex-direction: column; /* Stack header and grid vertically */
+  flex-grow: 1; /* Replaces height: 100% to correctly fill parent flex container */
+  min-height: 0; /* Essential for nested flex layouts */
+  padding: 20px;
+  background-color: #ffffff; /* Changed to white to match image */
+  box-sizing: border-box;
+  overflow: hidden; /* Ensures padding doesn't cause overflow against parent */
+  /* gap: 20px; */ /* Removed: This gap is for direct children of :host. .studio-container handles its internal gap. */
+}
+
+.studio-container {
+  width: 100%;
+  display: flex; /* Use flex for internal layout */
+  flex-direction: column; /* Stack header and grid */
+  gap: 20px; /* Gap between header and grid */
+  flex-grow: 1; /* Allow studio-container to fill the :host element */
+  min-height: 0; /* Crucial for nested flex containers with flex-grow children */
+  overflow: hidden; /* Ensures gap doesn't cause overflow within :host's padded area */
+  /* height: 100%; */ /* Remove fixed height here, let :host control it */
+}
+
+.studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px; /* Add some space below the header before cards */
+  border-bottom: 1px solid #e0e0e0; /* Subtle border below header */
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Spacing between elements in left/right sections */
+}
+
+/* Common button style - will be overridden by more specific styles below */
+.filter-button, /* .current-user-button, */ .toggle-button, .build-button {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d0d0; 
+  background-color: #f5f5f5; 
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  font-family: inherit; /* Ensure global font family is used */
+  letter-spacing: inherit; /* Ensure global letter spacing is used */
+}
+
+/* Specific style for Filter button */
+.filter-button {
+  background-color: #1976d2; /* Dark blue background */
+  border-color: #1976d2;     /* Dark blue border */
+  color: #e3f2fd;          /* Light blue text */
+}
+
+.filter-button .material-symbols-outlined {
+  margin-right: 6px;
+  font-size: 20px;
+  color: #e3f2fd; /* Light blue icon */
+}
+
+.filter-button:hover, /* .current-user-button:hover, */ .toggle-button:hover, .build-button:hover {
+  background-color: #e0e0e0; /* Default hover for other buttons */
+}
+
+/* Specific hover for Filter button */
+.filter-button:hover {
+  background-color: #1565c0; /* Slightly darker blue background on hover */
+  border-color: #1565c0;     /* Slightly darker blue border on hover */
+  color: #e3f2fd;          /* Keep text light blue on hover */
+}
+
+/* Search Input */
+.search-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding-left: 10px;
+  background-color: #ffffff;
+}
+
+.search-container .search-icon {
+  color: #757575;
+  font-size: 22px;
+}
+
+.search-container input[type="text"] {
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 0 6px 6px 0; /* Match container rounding on right */
+  width: 250px; /* Adjust as needed */
+  font-family: inherit; /* Ensure global font family is used */
+  letter-spacing: inherit; /* Ensure global letter spacing is used */
+}
+
+.search-container:has(input[type="text"]:focus) {
+    border-color: #1976d2; /* Blue border on focus */
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2); /* Blue shadow on focus */
+}
+
+/* View Toggle Buttons */
+.view-toggle-buttons {
+  display: flex;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  overflow: hidden; /* To clip button borders inside */
+}
+
+.toggle-button {
+  padding: 8px;
+  border: none; /* Remove individual borders */
+  border-radius: 0; /* Remove individual rounding */
+  background-color: #ffffff;
+  color: #5f6368;
+}
+
+.toggle-button:not(:last-child) {
+  border-right: 1px solid #d0d0d0; /* Separator between toggle buttons */
+}
+
+.toggle-button.active {
+  background-color: #e3f2fd; /* Light blue for active toggle */
+  color: #1976d2;          /* Primary blue for active icon */
+}
+
+.toggle-button .material-symbols-outlined {
+  font-size: 22px;
+}
+
+/* Separator */
+.separator {
+  width: 1px;
+  height: 24px; /* Adjust height to align with buttons */
+  background-color: #d0d0d0;
+}
+
+/* Build Button */
+.build-button {
+  background-color: #1976d2; /* Primary blue background */
+  color: #ffffff;          /* White text */
+  border-color: #1976d2;     /* Primary blue border */
+}
+
+.build-button:hover {
+  background-color: #1565c0; /* Darker blue on hover */
+  border-color: #1565c0;     /* Darker blue border on hover */
+  color: #ffffff;          /* Keep text white on hover */
+}
+
+.build-button .material-symbols-outlined {
+  margin-right: 6px; /* This was already here, ensure icon is also white if not inheriting */
+  font-size: 20px; /* Adjusted to match filter button icon for consistency */
+  color: #ffffff; /* Explicitly set icon color to white */
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); 
+  gap: 20px;
+  padding-top: 5px;
+  padding-right: 10px;
+  /* flex-grow: 1; */ /* Removed to prevent taking all available space */
+  overflow-y: auto; /* Add scroll if cards overflow max-height */
+  padding-bottom: 20px; /* Add gap below the last row of cards */
+  align-items: start; /* Align items to the start of their cell */
+  align-content: start; /* Pack grid rows to the start of the container */
+  grid-auto-rows: min-content; /* Make rows only as tall as their content */
+  max-height: 70vh; /* Set a max height before scrolling */
+
+  /* Custom scrollbar styles */
+  &::-webkit-scrollbar {
+    width: 2px; /* Width of the entire scrollbar */
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Color of the tracking area */
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1; /* Color of the scroll thumb */
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1; /* Color of the scroll thumb on hover */
+  }
+}
+
+.card-item {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribute space for footer */
+  min-height: 180px; /* Give cards a minimum height */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+  margin-bottom: 12px;
+}
+
+.card-icon-container {
+  background-color: #f0f0f0; /* Light grey background for icon square */
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  width: 60px; /* Fixed width for container */
+  height: 60px; /* Fixed height for container */
+}
+
+.card-icon {
+  font-size: 32px; /* Size of the robot icon */
+  color: #757575; /* Grey color for the icon */
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 32;
+}
+
+.card-title-section {
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #263343; /* Using the same color as subheader text */
+  margin: 0 0 4px 0;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: #5f6368;
+  margin: 0;
+}
+
+.card-tags {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background-color: #e3f2fd; /* Light blue background */
+  color: #1976d2;          /* Primary blue text */
+  padding: 4px 8px;
+  border-radius: 12px; /* Pill shape for tags */
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Push more-icon to the right */
+  font-size: 12px;
+  color: #5f6368;
+  border-top: 1px solid #eeeeee; /* Subtle top border */
+  padding-top: 12px;
+  margin-top: auto; /* Push footer to bottom if card content is short */
+}
+
+.card-date {
+  margin-right: auto; /* Push author and icons to the right */
+}
+
+.card-file-size {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+}
+
+.delete-icon,
+.more-icon {
+  font-size: 18px;
+  color: #5f6368;
+  cursor: pointer;
+}
+
+.delete-icon {
+  color: #E57373;
+  margin-right: 8px;
+}
+
+/* List View Styles - Table-like */
+.cards-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 0; /* No gap, border will separate */
+  counter-reset: listItemCounter;
+  /* border-top: 1px solid #dee2e6; */ /* Removed to prevent double border with header */
+}
+
+.cards-grid.list-view .card-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 8px; /* Minimal padding for compact rows */
+  position: relative;
+  border-bottom: 1px solid #dee2e6; /* Table row separator */
+  min-height: auto; /* Override previous min-height */
+  margin-bottom: 10px; /* Added to increase gap between list items */
+}
+
+.cards-grid.list-view .card-item::before {
+  counter-increment: listItemCounter;
+  content: counter(listItemCounter) ".";
+  margin-right: 10px;
+  font-size: 13px;
+  color: #6c757d;
+  min-width: 20px; /* Space for up to 2 digits easily */
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Hide elements not needed in this specific list view */
+.cards-grid.list-view .card-item .card-icon-container,
+.cards-grid.list-view .card-item .card-tags,
+.cards-grid.list-view .card-item .card-footer .more-icon {
+  display: none;
+}
+
+.cards-grid.list-view .card-item .card-header {
+  display: flex;
+  flex-direction: column; /* Stack title and subtitle */
+  align-items: flex-start;
+  flex-grow: 1; /* Takes up main space for title/subtitle */
+  padding: 0;
+  margin: 0;
+  border: none;
+  overflow: hidden; /* For long titles */
+}
+
+.cards-grid.list-view .card-item .card-title-section {
+  padding: 0;
+}
+
+.cards-grid.list-view .card-item .card-title {
+  font-size: 14px; /* Compact title font */
+  font-weight: 500; /* Normal weight or slightly bold */
+  color: #007bff; /* Link-like color */
+  margin-bottom: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cards-grid.list-view .card-item .card-subtitle {
+  font-size: 12px; /* Compact subtitle font */
+  color: #6c757d;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cards-grid.list-view .card-item .card-footer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0; /* Don't shrink footer column group */
+  padding: 0;
+  margin: 0 0 0 15px; /* Space before date column */
+  border: none;
+  font-size: 13px; /* Base font size for footer items */
+  color: #495057;
+}
+
+.cards-grid.list-view .card-item .card-footer > span:not(.delete-icon):not(.more-icon) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px; /* Spacing for each "cell" */
+}
+
+.cards-grid.list-view .card-item .card-footer .card-date {
+  min-width: 175px; /* Further increased width for full date-time */
+  max-width: 175px; /* Further increased width for full date-time */
+  text-align: left; /* Ensure text aligns to the left */
+}
+
+.cards-grid.list-view .card-item .card-footer .card-file-size {
+  min-width: 100px; /* Adjust as needed */
+  max-width: 100px;
+  text-align: left; /* Ensure text aligns to the left */
+}
+
+.cards-grid.list-view .card-item.highlighted {
+  background-color: transparent; /* Remove distinct background for highlighted items in list view */
+  /* Adjust color as needed, ensuring it doesn't clash with text */
+}
+
+/* Filter Dropdown Styles */
+.filter-container {
+  position: relative; /* For positioning the dropdown */
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: 100%; /* Position below the filter button */
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-top: none; /* Optional: if you want it to look connected to the button */
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000; /* Ensure it's above other content */
+  min-width: 180px; /* Adjust as needed */
+}
+
+.filter-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-dropdown ul li {
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0; /* Separator for items */
+}
+
+.filter-dropdown ul li:last-child {
+  border-bottom: none;
+}
+
+.filter-dropdown ul li:hover {
+  background-color: #f5f5f5;
+}
+
+.filter-dropdown ul li.active {
+  background-color: #e3f2fd; /* Light blue for active filter */
+  color: #1976d2; /* Dark blue text for active filter */
+  font-weight: 500;
+}

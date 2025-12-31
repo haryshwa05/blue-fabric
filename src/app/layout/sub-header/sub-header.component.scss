@@ -1,0 +1,64 @@
+.sub-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* To push left and right content to ends */
+  padding: 0 20px;
+  height: 40px; /* Increased from 35px */
+  background-color: #ffffff; /* Changed to white */
+  border-bottom: 1px solid #d5d5d5; /* Decreased from 2px */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sub-header-left-content {
+  display: flex;
+  align-items: center;
+}
+
+.screen-name {
+  font-size: 14px; /* Increased from 16px */
+  font-weight: bold; /* Added bold font weight */
+  color: #263343; /* Changed text color */
+}
+
+.sub-header-link-icon {
+  font-size: 20px; /* Adjust size as needed, slightly smaller than text */
+  color: #486fcd;  /* Set icon color */
+  margin-left: 8px; /* Space between screen name and icon */
+  cursor: pointer; /* Optional: if the icon is clickable */
+  /* Ensure vertical alignment with the text if needed */
+  /* display: inline-flex; */
+  /* align-items: center; */
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 20; /* Match font-size */
+}
+
+.sub-header-right-content {
+  display: flex;
+  align-items: center;
+}
+
+.circular-dropdown-button {
+  width: 28px; /* Adjust size of circle as needed */
+  height: 28px; /* Adjust size of circle as needed */
+  border-radius: 50%; /* Makes it circular */
+  border: 1px solid #cccccc; /* Border color from image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #ffffff; /* White background */
+}
+
+.circular-dropdown-button .material-symbols-outlined {
+  font-size: 24px; /* Size of the arrow icon */
+  color: #007bff; /* Blue color for the arrow from image */
+  font-variation-settings:
+  'FILL' 1, /* Fill the icon as it appears in the image */
+  'wght' 700, /* Bold weight for the arrow */
+  'GRAD' 0,
+  'opsz' 24;
+} 
