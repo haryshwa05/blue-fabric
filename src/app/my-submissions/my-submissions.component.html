@@ -1,87 +1,146 @@
-<div class="studio-container">
-  <div class="studio-header">
-    <div class="header-left">
-      <div class="filter-container">
-        <button class="filter-button" (click)="toggleFilterDropdown()" [disabled]="isLoading">
-          <span class="material-symbols-outlined">filter_alt</span>
-          Filter
-        </button>
-        <div class="filter-dropdown" *ngIf="showFilterDropdown">
-          <ul>
-            <li (click)="applySort(SortOrder.TitleAZ)" [class.active]="currentSortOrder === SortOrder.TitleAZ">
-              Sort by Name (A-Z)
-            </li>
-            <li (click)="applySort(SortOrder.TitleZA)" [class.active]="currentSortOrder === SortOrder.TitleZA">
-              Sort by Name (Z-A)
-            </li>
-          </ul>
-        </div>
+<div class="conn-container">
+  
+  <!-- LIST VIEW -->
+  <div *ngIf="view === 'list'" class="view-content fade-in">
+    <div class="conn-header">
+      <div class="header-text">
+         <h2>Data Connectors</h2>
+         <p class="subtitle">Connect your data warehouse and operational databases.</p>
       </div>
-      <div class="search-container">
-        <span class="material-symbols-outlined search-icon">search</span>
-        <input type="text" placeholder="Search by name..." [(ngModel)]="searchTerm" (input)="onSearch()" [disabled]="isLoading">
-      </div>
+      <button class="add-btn" (click)="view = 'form'">
+        <span>+</span> New Connection
+      </button>
     </div>
-    <div class="header-right">
-      <!-- View toggle buttons removed -->
-      <!-- <div class="view-toggle-buttons">
-        <button class="toggle-button" [class.active]="currentView === 'grid'" (click)="setView('grid')">
-          <span class="material-symbols-outlined">grid_view</span>
-        </button>
-        <button class="toggle-button" [class.active]="currentView === 'list'" (click)="setView('list')">
-          <span class="material-symbols-outlined">view_list</span>
-        </button>
-      </div>
-      <div class="separator"></div> --> <!-- Separator also removed as it was between toggle and build button -->
-      <!-- Build button removed -->
-      <!-- <button class="build-button">
-        <span class="material-symbols-outlined">add</span>
-        Build
-      </button> -->
-    </div>
-  </div>
 
-  <div *ngIf="isLoading" class="loading-indicator">
-    Loading submissions...
-    <!-- Consider adding a spinner icon here -->
-  </div>
+    <div class="connectors-grid">
+       <!-- Mock Existing DB -->
+       <div class="conn-card mock-db" (click)="selectDb('Oracle FLEXCUBE')">
+         <div class="db-icon oracle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+         </div>
+         <div class="db-info">
+           <h4>Oracle FLEXCUBE</h4>
+           <p class="meta">Production • 192.168.1.14</p>
+         </div>
+         <div class="db-status-pill online"><span class="dot"></span> Online</div>
+       </div>
+       
+       <div class="conn-card mock-db" (click)="selectDb('PostgreSQL Warehouse')">
+         <div class="db-icon postgres">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+         </div>
+         <div class="db-info">
+           <h4>PostgreSQL Warehouse</h4>
+           <p class="meta">Analytics • 10.0.0.5</p>
+         </div>
+         <div class="db-status-pill online"><span class="dot"></span> Online</div>
+       </div>
 
-  <div *ngIf="errorFetchingData && !isLoading" class="error-message">
-    {{ errorFetchingData }}
-    <button (click)="fetchData()">Try Again</button>
-  </div>
-
-  <div *ngIf="!isLoading && !errorFetchingData && filteredCards.length === 0 && !!searchTerm" class="no-results-message">
-    No submissions found matching "{{ searchTerm }}".
-  </div>
-
-  <div *ngIf="!isLoading && !errorFetchingData && agentCards.length === 0 && !searchTerm" class="no-results-message">
-    No submissions available at the moment.
-  </div>
-
-  <div class="cards-grid" [class.list-view]="currentView === ViewMode.List" *ngIf="!isLoading && !errorFetchingData && agentCards.length > 0">
-    <div class="card-item" *ngFor="let card of filteredCards" [class.highlighted]="card.isHighlighted">
-      <div class="card-header">
-        <div class="card-icon-container">
-          <span class="material-symbols-outlined card-icon">{{ card.icon }}</span>
+       <!-- Add Placeholder Card -->
+        <div class="conn-card placeholder" (click)="view = 'form'">
+         <div class="db-icon dashed">+</div>
+         <div class="db-info">
+           <h4>Add New Source</h4>
+           <p class="meta">MySQL, Mongo, Snowflake...</p>
+         </div>
         </div>
-        <div class="card-title-section">
-          <h3 class="card-title">{{ card.title }}</h3>
-          <!-- <p class="card-subtitle">{{ card.subtitle }}</p> -->
-        </div>
-      </div>
-      <div class="card-tags">
-        <span class="tag" *ngFor="let tag of card.tags">{{ tag }}</span>
-      </div>
-      <div class="card-footer">
-        <!-- <span class="card-date">{{ card.date }}</span> -->
-        <span class="card-file-size">
-          {{ card.formattedFileSize }}
-        </span>
-        <!-- <span class="material-symbols-outlined lock-icon" [style.visibility]="card.isLocked ? 'visible' : 'hidden'">lock</span> -->
-        <span class="material-symbols-outlined delete-icon" (click)="onDeleteCard(card)">delete</span>
-        <span class="material-symbols-outlined more-icon">more_vert</span>
-      </div>
     </div>
   </div>
+
+  <!-- FORM VIEW -->
+  <div *ngIf="view === 'form'" class="form-container fade-in">
+    <div class="form-card">
+        <div class="form-header">
+        <div class="fh-left">
+           <h3>New Database Connection</h3>
+           <p>Enter connection details for your data source.</p>
+        </div>
+        <button class="close-btn" (click)="view = 'list'">×</button>
+        </div>
+
+        <div class="form-body">
+        <div class="form-group half">
+            <label>Server Host</label>
+            <input type="text" placeholder="e.g. 192.168.1.1" value="localhost">
+        </div>
+        <div class="form-group half">
+            <label>Port</label>
+            <input type="text" placeholder="e.g. 5432" value="3306">
+        </div>
+        <div class="form-group full">
+            <label>Database Name</label>
+            <input type="text" placeholder="production_db" value="jira_db">
+        </div>
+        <div class="form-group half">
+            <label>Username</label>
+            <input type="text" placeholder="admin" value="root">
+        </div>
+        <div class="form-group half">
+            <label>Password</label>
+            <input type="password" value="password123">
+        </div>
+        
+        <div class="form-opt-row">
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider round"></span>
+            </label>
+            <span class="opt-label">Use SSL Connection</span>
+        </div>
+        </div>
+
+        <div class="form-footer">
+        <button class="btn-cancel" (click)="view = 'list'">Cancel</button>
+        <button class="btn-primary" (click)="view = 'list'">Connect Database</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div *ngIf="view === 'detail'" class="detail-container fade-in">
+    
+     <div class="detail-header-row">
+        <button class="back-link" (click)="view = 'list'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+        </button>
+        <div class="dh-main">
+           <div class="dh-icon">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+           </div>
+           <div>
+             <h2>{{selectedDbName}}</h2>
+             <div class="dh-meta"><span class="status-dot"></span> Connected • Last synced 2m ago</div>
+           </div>
+        </div>
+        <button class="sync-btn">Sync Now</button>
+     </div>
+
+     <div class="schema-browser-card">
+        <div class="sb-header">
+            <h3>Tables & Views</h3>
+            <div class="search-box">
+                <span class="s-icon">🔍</span>
+                <input type="text" placeholder="Filter tables...">
+            </div>
+        </div>
+        <div class="table-list">
+           <div class="table-header-row">
+               <span>Name</span>
+               <span>Rows</span>
+               <span>Status</span>
+               <span>Action</span>
+           </div>
+           <div class="table-item" *ngFor="let table of mockTables">
+              <div class="t-name-cell">
+                  <span class="t-icon">▦</span> {{table}}
+              </div>
+              <div class="t-rows">24,592</div>
+              <div class="t-status"><span class="badge">Active</span></div>
+              <div class="t-action"><button class="btn-sm">Preview</button></div>
+           </div>
+        </div>
+     </div>
+  </div>
+
 </div>
